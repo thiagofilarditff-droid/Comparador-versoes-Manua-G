@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quadro Comparativo de Alteração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal working tool for an accounting-norms office; calm, exact.
+   IDEA: the printed "quadro demonstrativo" itself — the page builds the official sheet live.
+   PICTURE: the white A4-landscape sheet with red strikes and blue inserts, on a green field.
+   COLOUR and TYPE: white, emerald #00a86b field, pale pink notes, black ink; Schibsted Grotesk.
+   LAYOUT: sticky bar with actions; header data; one card per item (= one row); the sheet below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mut:light-dark(#4b5751,#9fb5ab);--em:#00a86b;--emd:light-dark(#00804f,#3fd39a);--pk:light-dark(#ffd6e0,#3a1d25);--line:light-dark(#d6ddd9,#1f3a2e);--card:light-dark(#ffffff,#0a2018);--field:light-dark(#f6f8f7,#0e2a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--emd)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+button.pri{background:var(--em);border-color:var(--em);color:#fff;font-weight:700}
+button.pri:hover{background:#00804f}
+button.sm{min-height:36px;padding:0 10px;font-size:14px}
+.head{background:var(--em);color:#fff}
+.head h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
+.head p{margin:0 0 22px;max-width:70ch;font-size:17px}
+.legend del{color:#fff;text-decoration-thickness:2px;background:#c8102e;padding:0 4px;border-radius:3px}
+.legend ins{color:#fff;text-decoration:none;background:#0050a0;padding:0 4px;border-radius:3px}
+.meta{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:12px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.head input{background:#fff;color:#0b0b0b;border-color:#fff}
+textarea{resize:vertical;min-height:150px;line-height:1.5}
+.items{display:grid;gap:18px}
+.item{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px}
+.item .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.item h2{font-size:18px;margin:0}
+.item .tools{display:flex;flex-wrap:wrap;gap:6px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:12px}
+.lbl{display:flex;justify-content:space-between;align-items:end;gap:6px;min-height:34px}
+.lbl button{min-height:28px;font-size:13px;padding:0 8px;margin-bottom:4px}
+.add{margin-top:18px;width:100%;border-style:dashed;font-weight:700}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.sheetband{background:var(--pk)}
+.sheethead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:16px}
+.sheethead h2{font-size:32px;line-height:1.05;margin:0;font-weight:800}
+.paper{background:#fff;color:#000;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 40px rgba(60,20,30,.18);padding:clamp(16px,3.5vw,48px);font:13.5px/1.45 Arial,Helvetica,sans-serif;overflow-x:auto}
+.paper .t{text-align:center;font-weight:700;margin:0 0 12px}
+.qt{border-collapse:collapse;width:100%;min-width:640px;margin-top:18px}
+.qt th{background:#d0cece;border:1px solid #000;padding:8px;font-weight:700}
+.qt td{border:1px solid #000;padding:8px;vertical-align:top;text-align:justify;white-space:pre-wrap;width:38%}
+.qt td.j{vertical-align:middle;width:24%}
+.qt .d{color:#ff0000;text-decoration:line-through}
+.qt .i{color:#0070c0}
+.paper .loc{text-align:right;margin:24px 0 40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#0b0b0b;color:#fff;padding:12px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:900px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta .wide{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}textarea{min-height:120px}}
+@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.brand{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <span class="brand">Quadro comparativo</span>
+  <div class="acts">
+    <button class="pri" id="bCopy">Copiar tabela para o Word</button>
+    <button id="bDocx">Baixar .docx</button>
+    <button id="bClear">Limpar quadro</button>
+  </div>
+</div></div>
+
+<section class="band head"><div class="wrap">
+  <h1>Proposta de alteração de módulo</h1>
+  <p class="legend">Cole o texto em vigor e o texto novo de cada item. A comparação é feita palavra por palavra: o que sai fica <del>tachado em vermelho</del> na coluna do texto em vigor, e o que entra fica <ins>em azul</ins> no texto modificado.</p>
+  <div class="meta">
+    <div class="wide"><label for="fMan">Manual</label><input id="fMan"></div>
+    <div><label for="fMod">Módulo</label><input id="fMod" inputmode="numeric"></div>
+    <div><label for="fDat">Data da alteração</label><input id="fDat" type="date"></div>
+    <div class="wide"><label for="fAut">Elaborado por</label><input id="fAut" placeholder="Nome, posto/cargo e função"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="items" id="items"></div>
+  <button class="add" id="bAdd">+ Adicionar item (nova linha do quadro)</button>
+  <p class="note">Item novo: deixe o texto em vigor em branco e tudo aparece em azul. Item revogado: deixe o texto modificado em branco. O quadro fica salvo neste navegador até você limpá-lo.</p>
+</div></section>
+
+<section class="band sheetband"><div class="wrap">
+  <div class="sheethead"><h2>Pré-visualização</h2><span id="count"></span></div>
+  <div class="paper" id="paper"></div>
+</div></section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+const DEF_MAN='MANUAL ELETRÔNICO DE EXECUÇÃO ORÇAMENTÁRIA, FINANCEIRA E PATRIMONIAL (MANUAL G DO RADAe)';
+const KEY='quadro-comparativo-v1';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const sample={man:DEF_MAN,mod:'6',dat:today(),aut:'',items:[{v:'6.9.5\tApós o procedimento de reclassificação, a UG deverá abrir um chamado no Sistema de Atendimento ao Usuário (SAU), com o objeto “Reclassificação de Despesas”, informando os números dos empenhos envolvidos, com a indicação de suas respectivas fontes de recursos detalhadas e a(s) NS gerada(s), para verificação da contabilização e, caso seja necessário, realização de algum acerto contábil pela SUFIN-1.',n:'6.9.5\tApós o procedimento de baixa, a UG deverá abrir um chamado no Sistema de Atendimento ao Usuário (SAU), com o objeto “Reclassificação de Despesas”, informando os números dos empenhos envolvidos, com a indicação de suas respectivas fontes de recursos detalhadas e a(s) NS gerada(s), para verificação da contabilização e, caso seja necessário, realização de algum acerto contábil pela SUFIN-1.',j:'Exclusão da necessidade de aviso de reclassificação de despesa por SAU, por solicitação da SUFIN-1.'}]};
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!Array.isArray(st.items))st=structuredClone(sample);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- comparação palavra por palavra ---------- */
+const tokRe=/\n|[ \t\u00a0]+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu;
+const isSp=s=>/^[ \t\u00a0]+$/.test(s);
+function diff(a,b){
+  const A=a.match(tokRe)||[],B=b.match(tokRe)||[];
+  let p=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;
+  let q=0;while(q<A.length-p&&q<B.length-p&&A[A.length-1-q]===B[B.length-1-q])q++;
+  const a2=A.slice(p,A.length-q),b2=B.slice(p,B.length-q),n=a2.length,m=b2.length;
+  const mid=[];
+  if(n*m>2e7){a2.forEach(s=>mid.push(['-',s]));b2.forEach(s=>mid.push(['+',s]))}
+  else{
+    const W=m+1,L=new Uint32Array((n+1)*W);
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i*W+j]=a2[i]===b2[j]?L[(i+1)*W+j+1]+1:Math.max(L[(i+1)*W+j],L[i*W+j+1]);
+    let i=0,j=0;
+    while(i<n&&j<m){
+      if(a2[i]===b2[j]){mid.push(['=',a2[i]]);i++;j++}
+      else if(L[(i+1)*W+j]>=L[i*W+j+1])mid.push(['-',a2[i++]]);
+      else mid.push(['+',b2[j++]]);
+    }
+    while(i<n)mid.push(['-',a2[i++]]);while(j<m)mid.push(['+',b2[j++]]);
+  }
+  let ops=[...A.slice(0,p).map(s=>['=',s]),...mid,...B.slice(B.length-q).map(s=>['=',s])];
+  /* espaço solto entre duas alterações entra na alteração (evita "palavra palavra" picotado) */
+  const out=[];
+  for(let k=0;k<ops.length;){
+    if(ops[k][0]==='='&&isSp(ops[k][1])){
+      let e=k;while(e<ops.length&&ops[e][0]==='='&&isSp(ops[e][1]))e++;
+      const before=k>0&&ops[k-1][0]!=='=',after=e<ops.length&&ops[e][0]!=='=';
+      for(let x=k;x<e;x++){if(before&&after){out.push(['-',ops[x][1]],['+',ops[x][1]])}else out.push(ops[x])}
+      k=e;
+    }else out.push(ops[k++]);
+  }
+  const col=skip=>{const r=[];for(const [t,s] of out){if(t===skip)continue;if(r.length&&r[r.length-1][0]===t)r[r.length-1][1]+=s;else r.push([t,s])}return r};
+  return {left:col('+'),right:col('-')};
+}
+
+/* ---------- HTML ---------- */
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+function runsHtml(runs,word){
+  return runs.map(([t,s])=>{
+    let h=esc(s);
+    if(word)h=h.replace(/\n/g,'<br>').replace(/\t/g,"<span style='mso-tab-count:1'>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>");
+    if(t==='-')return word?`<span style="color:#FF0000;text-decoration:line-through">${h}</span>`:`<span class="d">${h}</span>`;
+    if(t==='+')return word?`<span style="color:#0070C0">${h}</span>`:`<span class="i">${h}</span>`;
+    return h;
+  }).join('');
+}
+const dataTxt=()=>{if(!st.dat)return '';const [y,m,d]=st.dat.split('-');return `${d} ${MES[+m-1]} ${y}`};
+const plain=s=>esc(s).replace(/\n/g,'<br>');
+function tableHtml(word){
+  const B='border:1px solid #000;padding:5pt 6pt;';
+  const ts=word?' style="border-collapse:collapse;width:100%;font-family:Arial,sans-serif;font-size:10pt"':' class="qt"';
+  const th=word?` style="${B}background:#D0CECE;font-weight:bold;text-align:center"`:'';
+  const td=word?` style="${B}vertical-align:top;text-align:justify;width:38%"`:'';
+  const tj=word?` style="${B}vertical-align:middle;text-align:justify;width:24%"`:' class="j"';
+  const rows=st.items.map(it=>{const r=diff(it.v,it.n);return `<tr><td${td}>${runsHtml(r.left,word)}</td><td${td}>${runsHtml(r.right,word)}</td><td${tj}>${word?plain(it.j):esc(it.j)}</td></tr>`}).join('');
+  return `<table${ts}><thead><tr><th${th}>TEXTO EM VIGOR</th><th${th}>TEXTO MODIFICADO</th><th${th}>JUSTIFICATIVA</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function renderPaper(){
+  $('paper').innerHTML=`<p class="t">${esc(st.man)}</p><p class="t">QUADRO DEMONSTRATIVO DE PROPOSTA DE ALTERAÇÃO DO MÓDULO ${esc(st.mod)}</p><p class="t">DATA DA ALTERAÇÃO: ${esc(dataTxt())}</p>${tableHtml(false)}<p class="loc">Brasília-DF, na data da assinatura.</p><p>Elaborado por:${st.aut?'<br>'+esc(st.aut):''}</p>`;
+  const n=st.items.length;$('count').textContent=n+(n===1?' item alterado':' itens alterados');
+}
+
+/* ---------- editor ---------- */
+function renderItems(){
+  $('items').innerHTML=st.items.map((it,k)=>`<div class="item" data-k="${k}">
+    <div class="top"><h2>Item ${k+1}</h2><div class="tools">
+      <button class="sm" data-a="up" ${k===0?'disabled':''} aria-label="Mover item ${k+1} para cima">↑</button>
+      <button class="sm" data-a="dn" ${k===st.items.length-1?'disabled':''} aria-label="Mover item ${k+1} para baixo">↓</button>
+      <button class="sm" data-a="rm">Remover</button></div></div>
+    <div class="cols">
+      <div><div class="lbl"><label for="v${k}">Texto em vigor</label></div><textarea id="v${k}" data-f="v" placeholder="Cole aqui o texto atual do item">${esc(it.v)}</textarea></div>
+      <div><div class="lbl"><label for="n${k}">Texto modificado</label><button data-a="cp" title="Copia o texto em vigor para você editar por cima">Copiar do vigor</button></div><textarea id="n${k}" data-f="n" placeholder="Cole ou edite aqui o novo texto">${esc(it.n)}</textarea></div>
+      <div><div class="lbl"><label for="j${k}">Justificativa</label></div><textarea id="j${k}" data-f="j" placeholder="Motivo da alteração">${esc(it.j)}</textarea></div>
+    </div></div>`).join('');
+}
+let tm;
+$('items').addEventListener('input',e=>{
+  const f=e.target.dataset.f;if(!f)return;
+  st.items[+e.target.closest('.item').dataset.k][f]=e.target.value;save();
+  clearTimeout(tm);tm=setTimeout(renderPaper,120);
+});
+$('items').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const k=+b.closest('.item').dataset.k,a=b.dataset.a,I=st.items;
+  if(a==='rm'){if(I.length===1)I[0]={v:'',n:'',j:''};else I.splice(k,1)}
+  if(a==='up'&&k>0)[I[k-1],I[k]]=[I[k],I[k-1]];
+  if(a==='dn'&&k<I.length-1)[I[k+1],I[k]]=[I[k],I[k+1]];
+  if(a==='cp'){I[k].n=I[k].v}
+  save();renderItems();renderPaper();
+  if(a==='cp'){const t=$('n'+k);t.focus();t.setSelectionRange(0,0)}
+});
+$('bAdd').onclick=()=>{st.items.push({v:'',n:'',j:''});save();renderItems();renderPaper();$('v'+(st.items.length-1)).focus()};
+[['fMan','man'],['fMod','mod'],['fDat','dat'],['fAut','aut']].forEach(([id,k])=>{$(id).value=st[k]||'';$(id).addEventListener('input',e=>{st[k]=e.target.value;save();renderPaper()})});
+
+let clr=0,ct;
+$('bClear').onclick=()=>{
+  if(!clr){clr=1;$('bClear').textContent='Clique de novo para confirmar';ct=setTimeout(()=>{clr=0;$('bClear').textContent='Limpar quadro'},3500);return}
+  clearTimeout(ct);clr=0;$('bClear').textContent='Limpar quadro';
+  st={man:st.man,mod:st.mod,dat:today(),aut:st.aut,items:[{v:'',n:'',j:''}]};
+  $('fDat').value=st.dat;save();renderItems();renderPaper();toast('Quadro limpo. Os dados do cabeçalho foram mantidos.');
+};
+
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)}
+
+/* ---------- copiar para o Word ---------- */
+$('bCopy').onclick=async()=>{
+  const html=`<html><body>${tableHtml(true)}</body></html>`;
+  const txt=st.items.map(it=>[it.v,it.n,it.j].join('\t')).join('\n');
+  try{
+    await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);
+    toast('Tabela copiada. Cole no Word com Ctrl+V.');
+  }catch(e){
+    const d=document.createElement('div');d.contentEditable='true';d.style.cssText='position:fixed;left:-9999px;top:0';d.innerHTML=tableHtml(true);document.body.appendChild(d);
+    const r=document.createRange();r.selectNodeContents(d);const s=getSelection();s.removeAllRanges();s.addRange(r);
+    let ok=false;try{ok=document.execCommand('copy')}catch(x){}
+    s.removeAllRanges();d.remove();
+    toast(ok?'Tabela copiada. Cole no Word com Ctrl+V.':'Não foi possível copiar aqui. Use o botão Baixar .docx.');
+  }
+};
+
+/* ---------- .docx ---------- */
+const xe=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function rx(s,{t='=',b=false}={}){
+  const pr=`<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${b?'<w:b/>':''}${t==='-'?'<w:strike/><w:color w:val="FF0000"/>':t==='+'?'<w:color w:val="0070C0"/>':''}<w:sz w:val="20"/><w:szCs w:val="20"/>`;
+  return `<w:r><w:rPr>${pr}</w:rPr>${s.split('\t').map(x=>x?`<w:t xml:space="preserve">${xe(x)}</w:t>`:'').join('<w:tab/>')}</w:r>`;
+}
+const para=(runs,jc='both',after=0)=>`<w:p><w:pPr><w:spacing w:after="${after}"/><w:jc w:val="${jc}"/></w:pPr>${runs}</w:p>`;
+function cellParas(runs,jc='both',b=false){
+  const ps=[[]];
+  for(const [t,s] of runs)s.split('\n').forEach((x,i)=>{if(i)ps.push([]);if(x)ps[ps.length-1].push(rx(x,{t,b}))});
+  return ps.map(r=>para(r.join(''),jc)).join('');
+}
+function cell(w,content,{shade=false,mid=false}={}){
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${shade?'<w:shd w:val="clear" w:color="auto" w:fill="D0CECE"/>':''}${mid?'<w:vAlign w:val="center"/>':''}</w:tcPr>${content}</w:tc>`;
+}
+function documentXml(){
+  const W=[5800,5800,2970],bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('');
+  const hd=['TEXTO EM VIGOR','TEXTO MODIFICADO','JUSTIFICATIVA'].map((h,i)=>cell(W[i],cellParas([['=',h]],'center',true),{shade:true,mid:true})).join('');
+  const rows=st.items.map(it=>{const r=diff(it.v,it.n);return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(W[0],cellParas(r.left))}${cell(W[1],cellParas(r.right))}${cell(W[2],cellParas([['=',it.j]]),{mid:true})}</w:tr>`}).join('');
+  const tbl=`<w:tbl><w:tblPr><w:tblW w:w="14570" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="57" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="57" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr>${hd}</w:tr>${rows}</w:tbl>`;
+  const c=s=>para(rx(s,{b:true}),'center',200);
+  const body=c(st.man)+c('QUADRO DEMONSTRATIVO DE PROPOSTA DE ALTERAÇÃO DO MÓDULO '+st.mod)+c('DATA DA ALTERAÇÃO: '+dataTxt())+tbl+para('')+para(rx('Brasília-DF, na data da assinatura.'),'right')+para('')+para('')+para(rx('Elaborado por:'),'left')+(st.aut?para(rx(st.aut),'left'):'');
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+}
+/* ZIP mínimo (sem compressão) para montar o .docx sem bibliotecas externas */
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
+function makeZip(files){
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const [name,text] of files){
+    const nm=enc.encode(name),data=enc.encode(text),crc=crc32(data);
+    const h=new DataView(new ArrayBuffer(30));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);
+    parts.push(h,nm,data);
+    const c=new DataView(new ArrayBuffer(46));
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    cen.push(c,nm);off+=30+nm.length+data.length;
+  }
+  const size=cen.reduce((a,x)=>a+x.byteLength,0),e=new DataView(new ArrayBuffer(22));
+  e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+let dl=null;
+try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
+$('bDocx').onclick=async()=>{
+  const blob=makeZip([
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',documentXml()]]);
+  const name=`Quadro comparativo - Modulo ${(st.mod||'').replace(/[^\w.-]/g,'')} - ${st.dat||today()}.docx`;
+  if(dl){
+    try{await dl.save({filename:name,data:blob});toast('Arquivo .docx salvo.')}
+    catch(e){toast(e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar aqui. Use “Copiar tabela para o Word”.')}
+    return;
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Arquivo .docx gerado.');
+};
+
+renderItems();renderPaper();
+}
+</script>
+</body>
+</html>
