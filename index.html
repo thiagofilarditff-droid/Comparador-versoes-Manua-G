@@ -3,102 +3,158 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quadro Comparativo de Alteração</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>Quadro Comparativo de Alteração · SUCONT-2.1</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0c1b2d">
+<link rel="icon" type="image/png" href="https://hub-comaer.vercel.app/emblema-96.png">
 <style>
-/* VOICE: formal working tool for an accounting-norms office; calm, exact.
-   IDEA: the printed "quadro demonstrativo" itself — the page builds the official sheet live.
-   PICTURE: the white A4-landscape sheet with red strikes and blue inserts, on a green field.
-   COLOUR and TYPE: white, emerald #00a86b field, pale pink notes, black ink; Schibsted Grotesk.
-   LAYOUT: sticky bar with actions; header data; one card per item (= one row); the sheet below. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#e8f3ee);--mut:light-dark(#4b5751,#9fb5ab);--em:#00a86b;--emd:light-dark(#00804f,#3fd39a);--pk:light-dark(#ffd6e0,#3a1d25);--line:light-dark(#d6ddd9,#1f3a2e);--card:light-dark(#ffffff,#0a2018);--field:light-dark(#f6f8f7,#0e2a1f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Mesma identidade do Portal de Demonstrações Contábeis (hub-comaer): azul-marinho e latão */
+@font-face{font-family:"Newsreader";src:url("https://hub-comaer.vercel.app/fonts/newsreader-latin-opsz-normal.woff2") format("woff2-variations");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("https://hub-comaer.vercel.app/fonts/public-sans-latin-wght-normal.woff2") format("woff2-variations");font-weight:100 900;font-style:normal;font-display:swap}
+:root{--bg:#0c1b2d;--raise:#112840;--deep:#0a1626;--line:#25425f;--ink:#eaf0f6;--ink-2:#a9bbcd;--ink-3:#8da2b8;--brass:#d9b15c;--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Public Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
-.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.brand{font-weight:800;font-size:18px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+.page{max-width:1360px;margin:0 auto;padding:28px 48px 48px}
+a{color:var(--brass)}
+.back{font-size:.85rem;text-decoration:none;display:inline-block;margin-bottom:18px}
+.back:hover{text-decoration:underline}
+
+.intro{display:flex;align-items:center;gap:40px;justify-content:space-between}
+.seal{display:flex;align-items:center;gap:18px;flex:none}
+.seal img{display:block;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 8px 22px rgba(0,0,0,.45)}
+.seal p{margin:0;font-size:.85rem;line-height:1.4;color:var(--ink-2);max-width:24ch}
+.seal strong{display:block;color:var(--ink);font-weight:600;margin-bottom:3px}
+h1{margin:0;font-family:var(--serif);font-weight:450;font-size:clamp(1.9rem,2.8vw,2.6rem);line-height:1.06;letter-spacing:-.02em;text-wrap:balance}
+.lead{margin:0;max-width:44ch;color:var(--ink-2);font-size:1rem}
+.lead .d{color:#ff8a8a;text-decoration:line-through;text-decoration-thickness:2px}
+.lead .i{color:#7fb2ff}
+
+.bar{position:sticky;top:0;z-index:5;background:rgba(12,27,45,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);margin:24px -48px 0;padding:10px 48px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.bar .count{color:var(--ink-2);font-size:.9rem}
 .acts{display:flex;flex-wrap:wrap;gap:8px}
-button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-button:hover{border-color:var(--emd)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--em);outline-offset:2px}
-button.pri{background:var(--em);border-color:var(--em);color:#fff;font-weight:700}
-button.pri:hover{background:#00804f}
-button.sm{min-height:36px;padding:0 10px;font-size:14px}
-.head{background:var(--em);color:#fff}
-.head h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 8px;font-weight:800;text-wrap:balance}
-.head p{margin:0 0 22px;max-width:70ch;font-size:17px}
-.legend del{color:#fff;text-decoration-thickness:2px;background:#c8102e;padding:0 4px;border-radius:3px}
-.legend ins{color:#fff;text-decoration:none;background:#0050a0;padding:0 4px;border-radius:3px}
-.meta{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.6fr);gap:12px}
-label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
-input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.head input{background:#fff;color:#0b0b0b;border-color:#fff}
+button{font:inherit;font-size:.92rem;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--raise);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--brass)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button.pri{background:var(--brass);border-color:var(--brass);color:#1b1405;font-weight:700}
+button.pri:hover{background:#e6c47a}
+button.sm{min-height:34px;padding:0 10px;font-size:.85rem}
+
+section{margin-top:34px}
+h2{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.15;margin:0 0 4px}
+.sub{margin:0 0 16px;color:var(--ink-3);font-size:.86rem}
+.card{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:18px}
+label{display:block;font-size:.82rem;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+input[type=date]{color-scheme:dark}
 textarea{resize:vertical;min-height:150px;line-height:1.5}
-.items{display:grid;gap:18px}
-.item{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px}
+.meta{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,.8fr) minmax(0,1.1fr);gap:14px}
+.brasao{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem;color:var(--ink-2)}
+.brasao img{width:40px;height:auto;background:#fff;border-radius:4px;padding:3px}
+
+.items{display:grid;gap:16px}
 .item .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.item h2{font-size:18px;margin:0}
-.item .tools{display:flex;flex-wrap:wrap;gap:6px}
+.item h3{font-family:var(--serif);font-weight:500;font-size:1.2rem;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.7fr);gap:12px}
 .lbl{display:flex;justify-content:space-between;align-items:end;gap:6px;min-height:34px}
-.lbl button{min-height:28px;font-size:13px;padding:0 8px;margin-bottom:4px}
-.add{margin-top:18px;width:100%;border-style:dashed;font-weight:700}
-.note{font-size:14px;color:var(--mut);margin:10px 0 0}
-.sheetband{background:var(--pk)}
-.sheethead{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:end;margin-bottom:16px}
-.sheethead h2{font-size:32px;line-height:1.05;margin:0;font-weight:800}
-.paper{background:#fff;color:#000;border-radius:4px;box-shadow:0 1px 0 rgba(0,0,0,.08),0 14px 40px rgba(60,20,30,.18);padding:clamp(16px,3.5vw,48px);font:13.5px/1.45 Arial,Helvetica,sans-serif;overflow-x:auto}
-.paper .t{text-align:center;font-weight:700;margin:0 0 12px}
+.lbl button{min-height:28px;font-size:.78rem;padding:0 8px;margin-bottom:5px}
+.add{margin-top:14px;width:100%;border-style:dashed;color:var(--brass);font-weight:600}
+.note{font-size:.8rem;color:var(--ink-3);margin:10px 0 0}
+
+.signs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sign h3{margin:0 0 10px;font-size:.95rem;font-weight:600;color:var(--brass)}
+.sign .f+.f{margin-top:10px}
+.signfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px}
+
+.paper{background:#fff;color:#000;border-radius:3px;box-shadow:0 14px 40px rgba(0,0,0,.45);padding:clamp(16px,3.5vw,48px);font:13.5px/1.4 Arial,Helvetica,sans-serif;overflow-x:auto}
+.paper .inst{text-align:center;margin:0 0 18px;font-size:14.5px;line-height:1.3}
+.paper .inst img{display:block;margin:0 auto 6px;width:56px;height:auto}
+.paper .inst u{text-decoration:underline}
+.paper .t{text-align:center;font-weight:700;margin:0 0 12px;font-size:14.5px}
 .qt{border-collapse:collapse;width:100%;min-width:640px;margin-top:18px}
 .qt th{background:#d0cece;border:1px solid #000;padding:8px;font-weight:700}
 .qt td{border:1px solid #000;padding:8px;vertical-align:top;text-align:justify;white-space:pre-wrap;width:38%}
 .qt td.j{vertical-align:middle;width:24%}
 .qt .d{color:#ff0000;text-decoration:line-through}
 .qt .i{color:#0070c0}
-.paper .loc{text-align:right;margin:24px 0 40px}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:#0b0b0b;color:#fff;padding:12px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:9}
+.paper .loc{text-align:right;margin:24px 0 8px}
+.ps{margin-top:34px}
+.ps .rot{margin:0 0 6px}
+.ps .box{width:250px;height:34px;margin:0 auto 3px;background:#bdd7ee;border:1px solid #2e75b6}
+.ps .nm,.ps .fn{text-align:center;margin:0}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);font-weight:600;padding:12px 18px;border-radius:10px;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;z-index:9}
 .toast.on{opacity:1;transform:translateX(-50%)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
-@media(max-width:900px){.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta .wide{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}textarea{min-height:120px}}
-@media(max-width:600px){.meta{grid-template-columns:minmax(0,1fr)}.brand{font-size:16px}}
+@media(max-width:1000px){.signs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.intro{flex-direction:column;align-items:flex-start;gap:16px}.meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.meta .wide{grid-column:1/-1}.cols{grid-template-columns:minmax(0,1fr)}textarea{min-height:120px}}
+@media(max-width:720px){.page{padding:24px 18px 40px}.bar{margin:20px -18px 0;padding:10px 18px}.meta{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<div class="bar"><div class="wrap">
-  <span class="brand">Quadro comparativo</span>
-  <div class="acts">
-    <button class="pri" id="bCopy">Copiar tabela para o Word</button>
-    <button id="bDocx">Baixar .docx</button>
-    <button id="bClear">Limpar quadro</button>
+<div class="page">
+  <a class="back" href="https://hub-procedimentos-comaer.vercel.app">← Portal de Procedimentos Contábeis</a>
+  <header class="intro">
+    <div class="seal">
+      <img src="https://hub-comaer.vercel.app/emblema-480.png" width="192" height="192" alt="Brasão da SUCONT-2">
+      <p><strong>Seção de Procedimentos Contábeis</strong>SUCONT-2.1 · Comando da Aeronáutica</p>
+    </div>
+    <h1>Quadro Comparativo de Alteração</h1>
+    <p class="lead">Cole o texto em vigor e o texto novo de cada item. A comparação é feita palavra por palavra: o que sai fica <span class="d">tachado em vermelho</span> e o que entra fica <span class="i">em azul</span>.</p>
+  </header>
+
+  <div class="bar">
+    <span class="count" id="count"></span>
+    <div class="acts">
+      <button class="pri" id="bDocx">Baixar .docx</button>
+      <button id="bCopy">Copiar tabela para o Word</button>
+      <button id="bClear">Limpar itens</button>
+    </div>
   </div>
-</div></div>
 
-<section class="band head"><div class="wrap">
-  <h1>Proposta de alteração de módulo</h1>
-  <p class="legend">Cole o texto em vigor e o texto novo de cada item. A comparação é feita palavra por palavra: o que sai fica <del>tachado em vermelho</del> na coluna do texto em vigor, e o que entra fica <ins>em azul</ins> no texto modificado.</p>
-  <div class="meta">
-    <div class="wide"><label for="fMan">Manual</label><input id="fMan"></div>
-    <div><label for="fMod">Módulo</label><input id="fMod" inputmode="numeric"></div>
-    <div><label for="fDat">Data da alteração</label><input id="fDat" type="date"></div>
-    <div class="wide"><label for="fAut">Elaborado por</label><input id="fAut" placeholder="Nome, posto/cargo e função"></div>
-  </div>
-</div></section>
+  <section>
+    <h2>Dados do quadro</h2>
+    <p class="sub">Aparecem no cabeçalho do documento.</p>
+    <div class="card">
+      <div class="meta">
+        <div class="wide"><label for="fMan">Manual</label><input id="fMan"></div>
+        <div><label for="fMod">Módulo</label><input id="fMod" inputmode="numeric"></div>
+        <div><label for="fDat">Data da alteração</label><input id="fDat" type="date"></div>
+      </div>
+      <div class="brasao">
+        <img id="brImg" alt="Brasão usado no cabeçalho">
+        <span id="brTxt"></span>
+        <button class="sm" id="bBr">Trocar brasão</button>
+        <button class="sm" id="bBrRst" hidden>Usar o padrão</button>
+        <input type="file" id="fBr" accept="image/png,image/jpeg" hidden>
+      </div>
+    </div>
+  </section>
 
-<section class="band"><div class="wrap">
-  <div class="items" id="items"></div>
-  <button class="add" id="bAdd">+ Adicionar item (nova linha do quadro)</button>
-  <p class="note">Item novo: deixe o texto em vigor em branco e tudo aparece em azul. Item revogado: deixe o texto modificado em branco. O quadro fica salvo neste navegador até você limpá-lo.</p>
-</div></section>
+  <section>
+    <h2>Itens alterados</h2>
+    <p class="sub">Cada item vira uma linha do quadro. Item novo: deixe o texto em vigor em branco. Item revogado: deixe o texto modificado em branco.</p>
+    <div class="items" id="items"></div>
+    <button class="add" id="bAdd">+ Adicionar item (nova linha do quadro)</button>
+  </section>
 
-<section class="band sheetband"><div class="wrap">
-  <div class="sheethead"><h2>Pré-visualização</h2><span id="count"></span></div>
-  <div class="paper" id="paper"></div>
-</div></section>
+  <section>
+    <h2>Assinaturas</h2>
+    <p class="sub">Ficam ao final do documento. Marque o nome de guerra entre asteriscos para sair em negrito, por exemplo: THIAGO *FILARDI* FERREIRA. As alterações ficam gravadas neste navegador para os próximos quadros.</p>
+    <div class="signs" id="signs"></div>
+    <div class="signfoot"><span class="note" id="signNote"></span><button class="sm" id="bSignRst">Restaurar os nomes padrão</button></div>
+  </section>
 
+  <section>
+    <h2>Pré-visualização</h2>
+    <p class="sub">Como o quadro sai no Word.</p>
+    <div class="paper" id="paper"></div>
+  </section>
+  <p class="note">Os textos são processados no seu navegador e ficam gravados apenas nele. O quadro deve ser revisado pelo responsável antes da emissão.</p>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -106,17 +162,28 @@ textarea{resize:vertical;min-height:150px;line-height:1.5}
 const $=id=>document.getElementById(id);
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 const DEF_MAN='MANUAL ELETRÔNICO DE EXECUÇÃO ORÇAMENTÁRIA, FINANCEIRA E PATRIMONIAL (MANUAL G DO RADAe)';
-const KEY='quadro-comparativo-v1';
+const INST=[['MINISTÉRIO DA DEFESA',0],['COMANDO DA AERONÁUTICA',0],['DIRETORIA DE ECONOMIA E FINANÇAS DA AERONÁUTICA',1],['SUBDIRETORIA DE CONTABILIDADE',0]];
+const ROT=['Elaborado por:','Conferido por:','Aprovado por:'];
+const DEF_SIGN=[
+  {nome:'THIAGO *FILARDI* FERREIRA Cap QOAP CCO',func:'Chefe da SUCONT-2.1'},
+  {nome:'*DANIELLE* SIQUEIRA KREUTZ Ten Cel Int',func:'Chefe da SUCONT-2'},
+  {nome:'Brig Int *CARLOS JOSE* RODRIGUES',func:'Subdiretor de Contabilidade'}];
+const DEF_BR={src:'data:image/png;base64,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',w:50,h:53};
+const KEY='quadro-comparativo-v1',KSIGN='quadro-comparativo-assinaturas-v1',KBR='quadro-comparativo-brasao-v1';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const sample={man:DEF_MAN,mod:'6',dat:today(),aut:'',items:[{v:'6.9.5\tApós o procedimento de reclassificação, a UG deverá abrir um chamado no Sistema de Atendimento ao Usuário (SAU), com o objeto “Reclassificação de Despesas”, informando os números dos empenhos envolvidos, com a indicação de suas respectivas fontes de recursos detalhadas e a(s) NS gerada(s), para verificação da contabilização e, caso seja necessário, realização de algum acerto contábil pela SUFIN-1.',n:'6.9.5\tApós o procedimento de baixa, a UG deverá abrir um chamado no Sistema de Atendimento ao Usuário (SAU), com o objeto “Reclassificação de Despesas”, informando os números dos empenhos envolvidos, com a indicação de suas respectivas fontes de recursos detalhadas e a(s) NS gerada(s), para verificação da contabilização e, caso seja necessário, realização de algum acerto contábil pela SUFIN-1.',j:'Exclusão da necessidade de aviso de reclassificação de despesa por SAU, por solicitação da SUFIN-1.'}]};
-let st;
-try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const store=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+const sample={man:DEF_MAN,mod:'6',dat:today(),items:[{v:'6.9.5\tApós o procedimento de reclassificação, a UG deverá abrir um chamado no Sistema de Atendimento ao Usuário (SAU), com o objeto “Reclassificação de Despesas”, informando os números dos empenhos envolvidos, com a indicação de suas respectivas fontes de recursos detalhadas e a(s) NS gerada(s), para verificação da contabilização e, caso seja necessário, realização de algum acerto contábil pela SUFIN-1.',n:'6.9.5\tApós o procedimento de baixa, a UG deverá abrir um chamado no Sistema de Atendimento ao Usuário (SAU), com o objeto “Reclassificação de Despesas”, informando os números dos empenhos envolvidos, com a indicação de suas respectivas fontes de recursos detalhadas e a(s) NS gerada(s), para verificação da contabilização e, caso seja necessário, realização de algum acerto contábil pela SUFIN-1.',j:'Exclusão da necessidade de aviso de reclassificação de despesa por SAU, por solicitação da SUFIN-1.'}]};
+let st=load(KEY);
 if(!st||!Array.isArray(st.items))st=structuredClone(sample);
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let signs=load(KSIGN);
+if(!Array.isArray(signs)||signs.length!==3)signs=structuredClone(DEF_SIGN);
+let br=load(KBR)||DEF_BR;
+const save=()=>store(KEY,st);
 
 /* ---------- comparação palavra por palavra ---------- */
-const tokRe=/\n|[ \t\u00a0]+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu;
-const isSp=s=>/^[ \t\u00a0]+$/.test(s);
+const tokRe=/\n|[ \t ]+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu;
+const isSp=s=>/^[ \t ]+$/.test(s);
 function diff(a,b){
   const A=a.match(tokRe)||[],B=b.match(tokRe)||[];
   let p=0;while(p<A.length&&p<B.length&&A[p]===B[p])p++;
@@ -135,7 +202,7 @@ function diff(a,b){
     }
     while(i<n)mid.push(['-',a2[i++]]);while(j<m)mid.push(['+',b2[j++]]);
   }
-  let ops=[...A.slice(0,p).map(s=>['=',s]),...mid,...B.slice(B.length-q).map(s=>['=',s])];
+  const ops=[...A.slice(0,p).map(s=>['=',s]),...mid,...B.slice(B.length-q).map(s=>['=',s])];
   /* espaço solto entre duas alterações entra na alteração (evita "palavra palavra" picotado) */
   const out=[];
   for(let k=0;k<ops.length;){
@@ -150,8 +217,11 @@ function diff(a,b){
   return {left:col('+'),right:col('-')};
 }
 
+/* nome com *negrito* -> [[texto, negrito?], ...] */
+const boldParts=s=>s.split(/\*([^*]+)\*/).map((x,i)=>[x,i%2===1]).filter(x=>x[0]);
+
 /* ---------- HTML ---------- */
-const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function runsHtml(runs,word){
   return runs.map(([t,s])=>{
     let h=esc(s);
@@ -173,14 +243,16 @@ function tableHtml(word){
   return `<table${ts}><thead><tr><th${th}>TEXTO EM VIGOR</th><th${th}>TEXTO MODIFICADO</th><th${th}>JUSTIFICATIVA</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 function renderPaper(){
-  $('paper').innerHTML=`<p class="t">${esc(st.man)}</p><p class="t">QUADRO DEMONSTRATIVO DE PROPOSTA DE ALTERAÇÃO DO MÓDULO ${esc(st.mod)}</p><p class="t">DATA DA ALTERAÇÃO: ${esc(dataTxt())}</p>${tableHtml(false)}<p class="loc">Brasília-DF, na data da assinatura.</p><p>Elaborado por:${st.aut?'<br>'+esc(st.aut):''}</p>`;
-  const n=st.items.length;$('count').textContent=n+(n===1?' item alterado':' itens alterados');
+  const inst=INST.map(([t,u])=>u?`<u>${esc(t)}</u>`:esc(t)).join('<br>');
+  const sg=signs.map((s,i)=>`<div class="ps"><p class="rot">${ROT[i]}</p><div class="box"></div><p class="nm">${boldParts(s.nome).map(([t,b])=>b?`<b>${esc(t)}</b>`:esc(t)).join('')}</p><p class="fn">${esc(s.func)}</p></div>`).join('');
+  $('paper').innerHTML=`<div class="inst"><img src="${esc(br.src)}" alt="Brasão da República">${inst}</div><p class="t">${esc(st.man)}</p><p class="t">QUADRO DEMONSTRATIVO DE PROPOSTA DE ALTERAÇÃO DO MÓDULO ${esc(st.mod)}</p><p class="t">DATA DA ALTERAÇÃO: ${esc(dataTxt())}</p>${tableHtml(false)}<p class="loc">Brasília-DF, na data da assinatura.</p>${sg}`;
+  const n=st.items.length;$('count').textContent=n+(n===1?' item no quadro':' itens no quadro');
 }
 
-/* ---------- editor ---------- */
+/* ---------- editor de itens ---------- */
 function renderItems(){
-  $('items').innerHTML=st.items.map((it,k)=>`<div class="item" data-k="${k}">
-    <div class="top"><h2>Item ${k+1}</h2><div class="tools">
+  $('items').innerHTML=st.items.map((it,k)=>`<div class="card item" data-k="${k}">
+    <div class="top"><h3>Item ${k+1}</h3><div class="tools">
       <button class="sm" data-a="up" ${k===0?'disabled':''} aria-label="Mover item ${k+1} para cima">↑</button>
       <button class="sm" data-a="dn" ${k===st.items.length-1?'disabled':''} aria-label="Mover item ${k+1} para baixo">↓</button>
       <button class="sm" data-a="rm">Remover</button></div></div>
@@ -202,20 +274,65 @@ $('items').addEventListener('click',e=>{
   if(a==='rm'){if(I.length===1)I[0]={v:'',n:'',j:''};else I.splice(k,1)}
   if(a==='up'&&k>0)[I[k-1],I[k]]=[I[k],I[k-1]];
   if(a==='dn'&&k<I.length-1)[I[k+1],I[k]]=[I[k],I[k+1]];
-  if(a==='cp'){I[k].n=I[k].v}
+  if(a==='cp')I[k].n=I[k].v;
   save();renderItems();renderPaper();
   if(a==='cp'){const t=$('n'+k);t.focus();t.setSelectionRange(0,0)}
 });
 $('bAdd').onclick=()=>{st.items.push({v:'',n:'',j:''});save();renderItems();renderPaper();$('v'+(st.items.length-1)).focus()};
-[['fMan','man'],['fMod','mod'],['fDat','dat'],['fAut','aut']].forEach(([id,k])=>{$(id).value=st[k]||'';$(id).addEventListener('input',e=>{st[k]=e.target.value;save();renderPaper()})});
+[['fMan','man'],['fMod','mod'],['fDat','dat']].forEach(([id,k])=>{$(id).value=st[k]||'';$(id).addEventListener('input',e=>{st[k]=e.target.value;save();renderPaper()})});
 
-let clr=0,ct;
-$('bClear').onclick=()=>{
-  if(!clr){clr=1;$('bClear').textContent='Clique de novo para confirmar';ct=setTimeout(()=>{clr=0;$('bClear').textContent='Limpar quadro'},3500);return}
-  clearTimeout(ct);clr=0;$('bClear').textContent='Limpar quadro';
-  st={man:st.man,mod:st.mod,dat:today(),aut:st.aut,items:[{v:'',n:'',j:''}]};
-  $('fDat').value=st.dat;save();renderItems();renderPaper();toast('Quadro limpo. Os dados do cabeçalho foram mantidos.');
+/* confirmação em dois cliques */
+function twoClick(btn,label,ask,fn){
+  let armed=0,t;
+  btn.onclick=()=>{
+    if(!armed){armed=1;btn.textContent=ask;t=setTimeout(()=>{armed=0;btn.textContent=label},3500);return}
+    clearTimeout(t);armed=0;btn.textContent=label;fn();
+  };
+}
+twoClick($('bClear'),'Limpar itens','Clique de novo para confirmar',()=>{
+  st={man:st.man,mod:st.mod,dat:today(),items:[{v:'',n:'',j:''}]};
+  $('fDat').value=st.dat;save();renderItems();renderPaper();toast('Itens limpos. Cabeçalho e assinaturas foram mantidos.');
+});
+
+/* ---------- assinaturas ---------- */
+const isDefSign=()=>JSON.stringify(signs)===JSON.stringify(DEF_SIGN);
+function renderSigns(){
+  $('signs').innerHTML=signs.map((s,i)=>`<div class="card sign"><h3>${ROT[i]}</h3>
+    <div class="f"><label for="sn${i}">Nome, posto e quadro</label><input id="sn${i}" data-i="${i}" data-f="nome" value="${esc(s.nome)}"></div>
+    <div class="f"><label for="sf${i}">Função</label><input id="sf${i}" data-i="${i}" data-f="func" value="${esc(s.func)}"></div></div>`).join('');
+  signNote();
+}
+const signNote=()=>{$('signNote').textContent=isDefSign()?'Usando os nomes padrão.':'Nomes alterados e gravados neste navegador.';$('bSignRst').disabled=isDefSign()};
+$('signs').addEventListener('input',e=>{
+  const i=e.target.dataset.i;if(i==null)return;
+  signs[+i][e.target.dataset.f]=e.target.value;
+  store(KSIGN,isDefSign()?null:signs);signNote();
+  clearTimeout(tm);tm=setTimeout(renderPaper,120);
+});
+twoClick($('bSignRst'),'Restaurar os nomes padrão','Clique de novo para restaurar',()=>{
+  signs=structuredClone(DEF_SIGN);store(KSIGN,null);renderSigns();renderPaper();toast('Nomes padrão restaurados.');
+});
+
+/* ---------- brasão ---------- */
+function renderBr(){
+  $('brImg').src=br.src;
+  const def=br.src===DEF_BR.src;
+  $('brTxt').textContent=def?'Brasão da República no cabeçalho (padrão).':'Brasão próprio, gravado neste navegador.';
+  $('bBrRst').hidden=def;
+}
+$('bBr').onclick=()=>$('fBr').click();
+$('fBr').onchange=()=>{
+  const f=$('fBr').files[0];$('fBr').value='';if(!f)return;
+  if(!/^image\/(png|jpeg)$/.test(f.type)){toast('Use uma imagem PNG ou JPG.');return}
+  const rd=new FileReader();
+  rd.onload=()=>{const im=new Image();im.onload=()=>{
+    br={src:rd.result,w:im.naturalWidth,h:im.naturalHeight};
+    if(!store(KBR,br))toast('A imagem é grande demais para ficar gravada; vale só nesta sessão.');
+    renderBr();renderPaper();
+  };im.src=rd.result};
+  rd.readAsDataURL(f);
 };
+$('bBrRst').onclick=()=>{br=DEF_BR;store(KBR,null);renderBr();renderPaper()};
 
 let tt;
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)}
@@ -238,11 +355,11 @@ $('bCopy').onclick=async()=>{
 
 /* ---------- .docx ---------- */
 const xe=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function rx(s,{t='=',b=false}={}){
-  const pr=`<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${b?'<w:b/>':''}${t==='-'?'<w:strike/><w:color w:val="FF0000"/>':t==='+'?'<w:color w:val="0070C0"/>':''}<w:sz w:val="20"/><w:szCs w:val="20"/>`;
+function rx(s,{t='=',b=false,sz=20,u=false}={}){
+  const pr=`<w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>${b?'<w:b/>':''}${t==='-'?'<w:strike/><w:color w:val="FF0000"/>':t==='+'?'<w:color w:val="0070C0"/>':''}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/>${u?'<w:u w:val="single"/>':''}`;
   return `<w:r><w:rPr>${pr}</w:rPr>${s.split('\t').map(x=>x?`<w:t xml:space="preserve">${xe(x)}</w:t>`:'').join('<w:tab/>')}</w:r>`;
 }
-const para=(runs,jc='both',after=0)=>`<w:p><w:pPr><w:spacing w:after="${after}"/><w:jc w:val="${jc}"/></w:pPr>${runs}</w:p>`;
+const para=(runs,jc='both',after=0,before=0,keep=false)=>`<w:p><w:pPr>${keep?'<w:keepNext/>':''}<w:spacing w:before="${before}" w:after="${after}"/><w:jc w:val="${jc}"/></w:pPr>${runs}</w:p>`;
 function cellParas(runs,jc='both',b=false){
   const ps=[[]];
   for(const [t,s] of runs)s.split('\n').forEach((x,i)=>{if(i)ps.push([]);if(x)ps[ps.length-1].push(rx(x,{t,b}))});
@@ -251,22 +368,32 @@ function cellParas(runs,jc='both',b=false){
 function cell(w,content,{shade=false,mid=false}={}){
   return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${shade?'<w:shd w:val="clear" w:color="auto" w:fill="D0CECE"/>':''}${mid?'<w:vAlign w:val="center"/>':''}</w:tcPr>${content}</w:tc>`;
 }
+function brasaoXml(){
+  const cx=Math.round(1.55*360000),cy=Math.round(cx*br.h/br.w);
+  return `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="1" name="Brasão"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="brasao"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdImg"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+}
+function signXml(){
+  const BW=3700,bd=['top','left','bottom','right'].map(s=>`<w:${s} w:val="single" w:sz="8" w:space="0" w:color="2E75B6"/>`).join('');
+  const box=`<w:tbl><w:tblPr><w:tblW w:w="${BW}" w:type="dxa"/><w:jc w:val="center"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid><w:gridCol w:w="${BW}"/></w:tblGrid><w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="510" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="${BW}" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="BDD7EE"/></w:tcPr><w:p><w:pPr><w:keepNext/></w:pPr></w:p></w:tc></w:tr></w:tbl>`;
+  return signs.map((s,i)=>para(rx(ROT[i]),'left',120,i?720:480,true)+box+para(boldParts(s.nome).map(([t,b])=>rx(t,{b})).join(''),'center',0,0,true)+para(rx(s.func),'center')).join('');
+}
 function documentXml(){
   const W=[5800,5800,2970],bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('');
   const hd=['TEXTO EM VIGOR','TEXTO MODIFICADO','JUSTIFICATIVA'].map((h,i)=>cell(W[i],cellParas([['=',h]],'center',true),{shade:true,mid:true})).join('');
   const rows=st.items.map(it=>{const r=diff(it.v,it.n);return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(W[0],cellParas(r.left))}${cell(W[1],cellParas(r.right))}${cell(W[2],cellParas([['=',it.j]]),{mid:true})}</w:tr>`}).join('');
   const tbl=`<w:tbl><w:tblPr><w:tblW w:w="14570" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="57" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="57" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr>${hd}</w:tr>${rows}</w:tbl>`;
-  const c=s=>para(rx(s,{b:true}),'center',200);
-  const body=c(st.man)+c('QUADRO DEMONSTRATIVO DE PROPOSTA DE ALTERAÇÃO DO MÓDULO '+st.mod)+c('DATA DA ALTERAÇÃO: '+dataTxt())+tbl+para('')+para(rx('Brasília-DF, na data da assinatura.'),'right')+para('')+para('')+para(rx('Elaborado por:'),'left')+(st.aut?para(rx(st.aut),'left'):'');
-  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const head=para(brasaoXml(),'center',60)+INST.map(([t,u])=>para(rx(t,{sz:22,u:!!u}),'center')).join('');
+  const c=(s,before=0)=>para(rx(s,{b:true,sz:22}),'center',200,before);
+  const body=head+c(st.man,160)+c('QUADRO DEMONSTRATIVO DE PROPOSTA DE ALTERAÇÃO DO MÓDULO '+st.mod)+c('DATA DA ALTERAÇÃO: '+dataTxt())+tbl+para(rx('Brasília-DF, na data da assinatura.'),'right',0,240)+signXml();
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`;
 }
 /* ZIP mínimo (sem compressão) para montar o .docx sem bibliotecas externas */
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0};
 function makeZip(files){
   const enc=new TextEncoder(),parts=[],cen=[];let off=0;
-  for(const [name,text] of files){
-    const nm=enc.encode(name),data=enc.encode(text),crc=crc32(data);
+  for(const [name,content] of files){
+    const nm=enc.encode(name),data=typeof content==='string'?enc.encode(content):content,crc=crc32(data);
     const h=new DataView(new ArrayBuffer(30));
     h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nm.length,true);
     parts.push(h,nm,data);
@@ -278,13 +405,17 @@ function makeZip(files){
   e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,off,true);
   return new Blob([...parts,...cen,e],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
 }
+function dataUrlBytes(u){const m=/^data:image\/(png|jpeg);base64,(.*)$/.exec(u);const b=atob(m[2]);const a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return {ext:m[1]==='jpeg'?'jpeg':'png',bytes:a}}
 let dl=null;
 try{if(window.claude&&window.claude.use)window.claude.use('downloads').then(d=>{dl=d}).catch(()=>{})}catch(e){}
 $('bDocx').onclick=async()=>{
+  const img=dataUrlBytes(br.src);
   const blob=makeZip([
-    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
     ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
-    ['word/document.xml',documentXml()]]);
+    ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rIdImg" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/brasao.${img.ext}"/></Relationships>`],
+    ['word/document.xml',documentXml()],
+    [`word/media/brasao.${img.ext}`,img.bytes]]);
   const name=`Quadro comparativo - Modulo ${(st.mod||'').replace(/[^\w.-]/g,'')} - ${st.dat||today()}.docx`;
   if(dl){
     try{await dl.save({filename:name,data:blob});toast('Arquivo .docx salvo.')}
@@ -295,7 +426,7 @@ $('bDocx').onclick=async()=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Arquivo .docx gerado.');
 };
 
-renderItems();renderPaper();
+renderItems();renderSigns();renderBr();renderPaper();
 }
 </script>
 </body>
