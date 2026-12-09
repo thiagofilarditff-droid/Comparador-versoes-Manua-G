@@ -380,7 +380,7 @@ function signXml(){
 function documentXml(){
   const W=[5800,5800,2970],bd=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="4" w:space="0" w:color="000000"/>`).join('');
   const hd=['TEXTO EM VIGOR','TEXTO MODIFICADO','JUSTIFICATIVA'].map((h,i)=>cell(W[i],cellParas([['=',h]],'center',true),{shade:true,mid:true})).join('');
-  const rows=st.items.map(it=>{const r=diff(it.v,it.n);return `<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(W[0],cellParas(r.left))}${cell(W[1],cellParas(r.right))}${cell(W[2],cellParas([['=',it.j]]),{mid:true})}</w:tr>`}).join('');
+  const rows=st.items.map(it=>{const r=diff(it.v,it.n);return `<w:tr>${cell(W[0],cellParas(r.left))}${cell(W[1],cellParas(r.right))}${cell(W[2],cellParas([['=',it.j]]),{mid:true})}</w:tr>`}).join('');
   const tbl=`<w:tbl><w:tblPr><w:tblW w:w="14570" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="57" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="57" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid><w:tr><w:trPr><w:tblHeader/></w:trPr>${hd}</w:tr>${rows}</w:tbl>`;
   const head=para(brasaoXml(),'center',60)+INST.map(([t,u])=>para(rx(t,{sz:22,u:!!u}),'center')).join('');
   const c=(s,before=0)=>para(rx(s,{b:true,sz:22}),'center',200,before);
